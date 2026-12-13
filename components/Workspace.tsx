@@ -937,7 +937,6 @@ function AnalyseStep(props: {
     }
   };
 
-  const modelFor = (who: string) => (who === "code" ? "code" : who === "fast" ? status?.fast ?? "fast model" : status?.smart ?? "smart model");
   const tokens = run?.log.reduce((a, c) => a + c.promptTokens + c.completionTokens, 0) ?? 0;
   const strong = run?.cards.filter((c) => STRONG.includes(c.label)).length ?? 0;
 
@@ -997,12 +996,17 @@ function AnalyseStep(props: {
               const node = (p: (typeof PIPE)[number]) => {
                 const pr = prog[p.stage];
                 const state = run || (pr && pr.done >= pr.total) ? "done" : pr ? "running" : "";
-                const model = p.who === "code" ? "code" : p.stage === "sorter" && (run ? run.passes : passes) === 3 ? "3 models" : modelFor(p.who).replace(/^.*\//, "");
                 return (
-                  <div className={`pnode ${state}`} key={p.stage} title={`${p.what} · ${model}`}>
+                  <div className={`pnode ${state}`} key={p.stage}>
                     <div className="pnode-head">
                       <span className="state">{state === "done" ? "✓" : ""}</span>
                       <b>{p.t}</b>
+                    </div>
+                    <span className="pinfo" tabIndex={0} aria-label={`What ${p.t} does`}>
+                      <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </span>
+                    <div className="ppop" role="tooltip">
+                      {p.what}
                     </div>
                     {!run && pr && pr.total > 1 && (
                       <div className="pbar"><span style={{ width: `${(pr.done / pr.total) * 100}%` }} /><em>{pr.done}/{pr.total}</em></div>
