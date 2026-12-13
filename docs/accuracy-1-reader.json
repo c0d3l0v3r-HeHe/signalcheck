@@ -1,0 +1,435 @@
+{
+ "summary": {
+  "passes": 1,
+  "runsOk": 5,
+  "runsFailed": 0,
+  "goldStatements": 44,
+  "recall": {
+   "mean": 0.909,
+   "sd": 0.035,
+   "min": 0.841,
+   "max": 0.932
+  },
+  "precisionVsKey": {
+   "mean": 0.898,
+   "sd": 0.011,
+   "min": 0.881,
+   "max": 0.911
+  },
+  "labelExact": {
+   "mean": 0.825,
+   "sd": 0.011,
+   "min": 0.805,
+   "max": 0.838
+  },
+  "labelStrength": {
+   "mean": 0.925,
+   "sd": 0.003,
+   "min": 0.919,
+   "max": 0.927
+  },
+  "leadingRecall": {
+   "mean": 0.7,
+   "sd": 0.061,
+   "min": 0.625,
+   "max": 0.75
+  },
+  "leadingFalsePositives": {
+   "mean": 0,
+   "sd": 0,
+   "min": 0,
+   "max": 0
+  },
+  "verdictsCorrectBeforeReview": {
+   "mean": 2,
+   "sd": 0,
+   "min": 2,
+   "max": 2
+  },
+  "rejectedByChecker": {
+   "mean": 0,
+   "sd": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens": {
+   "mean": 22515,
+   "sd": 731.781,
+   "min": 21158,
+   "max": 23292
+  },
+  "calls": {
+   "mean": 13,
+   "sd": 0,
+   "min": 13,
+   "max": 13
+  },
+  "agentSeconds": {
+   "mean": 85.46,
+   "sd": 13.957,
+   "min": 68.2,
+   "max": 98.4
+  },
+  "wallSeconds": {
+   "mean": 85.48,
+   "sd": 13.972,
+   "min": 68.2,
+   "max": 98.4
+  },
+  "goldFoundInEveryRun": "36 of 44",
+  "perHypothesis": {
+   "H1": {
+    "verdictCorrect": "0 of 5",
+    "meanJaccard": 0.33,
+    "overcounted": [
+     "I2+I6",
+     "I2+I6",
+     "I2+I6",
+     "I2+I6",
+     "I2+I6"
+    ]
+   },
+   "H2": {
+    "verdictCorrect": "5 of 5",
+    "meanJaccard": 0.534,
+    "overcounted": [
+     "I2",
+     "I2",
+     "-",
+     "I2",
+     "I2"
+    ]
+   },
+   "H3": {
+    "verdictCorrect": "5 of 5",
+    "meanJaccard": 1,
+    "overcounted": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ]
+   }
+  }
+ },
+ "results": [
+  {
+   "run": 1,
+   "wallSeconds": 98.4,
+   "providerWaits": 5,
+   "statements": 47,
+   "rejectedByChecker": 0,
+   "rejectedReasons": {},
+   "recall": 0.932,
+   "precisionVsKey": 0.894,
+   "labelExact": 0.829,
+   "labelStrength": 0.927,
+   "leadingRecall": 0.75,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": false,
+     "jaccard": 0.33,
+     "overcount": [
+      "I2",
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 0.5,
+     "overcount": [
+      "I2"
+     ]
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 2,
+   "calls": 13,
+   "tokens": 22536,
+   "agentSeconds": 98.4,
+   "retries": 5,
+   "split": 0,
+   "patterns": [
+    "Designers who have experienced late payments increasingly adopt a 30% upfront payment policy to mitigate chasing time."
+   ]
+  },
+  {
+   "run": 2,
+   "wallSeconds": 96.2,
+   "providerWaits": 6,
+   "statements": 47,
+   "rejectedByChecker": 0,
+   "rejectedReasons": {},
+   "recall": 0.932,
+   "precisionVsKey": 0.894,
+   "labelExact": 0.829,
+   "labelStrength": 0.927,
+   "leadingRecall": 0.75,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": false,
+     "jaccard": 0.33,
+     "overcount": [
+      "I2",
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 0.5,
+     "overcount": [
+      "I2"
+     ]
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 2,
+   "calls": 13,
+   "tokens": 22600,
+   "agentSeconds": 96.2,
+   "retries": 6,
+   "split": 0,
+   "patterns": [
+    "Designers who have experienced late payments increasingly adopt a 30% upfront payment policy to mitigate chasing time."
+   ]
+  },
+  {
+   "run": 3,
+   "wallSeconds": 68.2,
+   "providerWaits": 3,
+   "statements": 42,
+   "rejectedByChecker": 0,
+   "rejectedReasons": {},
+   "recall": 0.841,
+   "precisionVsKey": 0.881,
+   "labelExact": 0.838,
+   "labelStrength": 0.919,
+   "leadingRecall": 0.625,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": false,
+     "jaccard": 0.33,
+     "overcount": [
+      "I2",
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I3",
+      "I4"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 0.67,
+     "overcount": []
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 2,
+   "calls": 13,
+   "tokens": 21158,
+   "agentSeconds": 68.2,
+   "retries": 3,
+   "split": 0,
+   "patterns": [
+    "Designers who use upfront deposits or escrow services tend to avoid chasing invoices"
+   ]
+  },
+  {
+   "run": 4,
+   "wallSeconds": 96,
+   "providerWaits": 4,
+   "statements": 44,
+   "rejectedByChecker": 0,
+   "rejectedReasons": {},
+   "recall": 0.909,
+   "precisionVsKey": 0.909,
+   "labelExact": 0.825,
+   "labelStrength": 0.925,
+   "leadingRecall": 0.625,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": false,
+     "jaccard": 0.33,
+     "overcount": [
+      "I2",
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 0.5,
+     "overcount": [
+      "I2"
+     ]
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 2,
+   "calls": 13,
+   "tokens": 22989,
+   "agentSeconds": 95.9,
+   "retries": 4,
+   "split": 0,
+   "patterns": [
+    "Designers who have experienced late payments tend to adopt upfront or escrow payment practices to avoid chasing invoices."
+   ]
+  },
+  {
+   "run": 5,
+   "wallSeconds": 68.6,
+   "providerWaits": 3,
+   "statements": 45,
+   "rejectedByChecker": 0,
+   "rejectedReasons": {},
+   "recall": 0.932,
+   "precisionVsKey": 0.911,
+   "labelExact": 0.805,
+   "labelStrength": 0.927,
+   "leadingRecall": 0.75,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": false,
+     "jaccard": 0.33,
+     "overcount": [
+      "I2",
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 0.5,
+     "overcount": [
+      "I2"
+     ]
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 2,
+   "calls": 13,
+   "tokens": 23292,
+   "agentSeconds": 68.6,
+   "retries": 3,
+   "split": 0,
+   "patterns": [
+    "Designers who have experienced a bad payment outcome start taking a 30% upfront payment to avoid chasing invoices."
+   ]
+  }
+ ]
+}

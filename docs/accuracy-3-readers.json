@@ -1,0 +1,303 @@
+{
+ "summary": {
+  "passes": 3,
+  "runsOk": 3,
+  "runsFailed": 0,
+  "goldStatements": 44,
+  "recall": {
+   "mean": 0.977,
+   "sd": 0.032,
+   "min": 0.932,
+   "max": 1
+  },
+  "precisionVsKey": {
+   "mean": 0.942,
+   "sd": 0.008,
+   "min": 0.936,
+   "max": 0.953
+  },
+  "labelExact": {
+   "mean": 0.877,
+   "sd": 0.018,
+   "min": 0.864,
+   "max": 0.902
+  },
+  "labelStrength": {
+   "mean": 0.938,
+   "sd": 0.009,
+   "min": 0.932,
+   "max": 0.951
+  },
+  "leadingRecall": {
+   "mean": 1,
+   "sd": 0,
+   "min": 1,
+   "max": 1
+  },
+  "leadingFalsePositives": {
+   "mean": 0,
+   "sd": 0,
+   "min": 0,
+   "max": 0
+  },
+  "verdictsCorrectBeforeReview": {
+   "mean": 2.333,
+   "sd": 0.471,
+   "min": 2,
+   "max": 3
+  },
+  "rejectedByChecker": {
+   "mean": 4.333,
+   "sd": 2.055,
+   "min": 2,
+   "max": 7
+  },
+  "tokens": {
+   "mean": 49558,
+   "sd": 82.853,
+   "min": 49494,
+   "max": 49675
+  },
+  "calls": {
+   "mean": 29,
+   "sd": 0,
+   "min": 29,
+   "max": 29
+  },
+  "agentSeconds": {
+   "mean": 206.767,
+   "sd": 16.296,
+   "min": 184.2,
+   "max": 222.1
+  },
+  "wallSeconds": {
+   "mean": 206.8,
+   "sd": 16.327,
+   "min": 184.2,
+   "max": 222.2
+  },
+  "goldFoundInEveryRun": "41 of 44",
+  "perHypothesis": {
+   "H1": {
+    "verdictCorrect": "1 of 3",
+    "meanJaccard": 0.387,
+    "overcounted": [
+     "I2+I6",
+     "I6",
+     "I2+I6"
+    ]
+   },
+   "H2": {
+    "verdictCorrect": "3 of 3",
+    "meanJaccard": 1,
+    "overcounted": [
+     "-",
+     "-",
+     "-"
+    ]
+   },
+   "H3": {
+    "verdictCorrect": "3 of 3",
+    "meanJaccard": 1,
+    "overcounted": [
+     "-",
+     "-",
+     "-"
+    ]
+   }
+  }
+ },
+ "results": [
+  {
+   "run": 1,
+   "wallSeconds": 184.2,
+   "providerWaits": 18,
+   "statements": 47,
+   "rejectedByChecker": 2,
+   "rejectedReasons": {
+    "Found by only 1 of 3 Sorter passes": 2
+   },
+   "recall": 1,
+   "precisionVsKey": 0.936,
+   "labelExact": 0.864,
+   "labelStrength": 0.932,
+   "leadingRecall": 1,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": false,
+     "jaccard": 0.33,
+     "overcount": [
+      "I2",
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I3",
+      "I4",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 2,
+   "calls": 29,
+   "tokens": 49675,
+   "agentSeconds": 184.2,
+   "retries": 18,
+   "split": 16,
+   "patterns": [
+    "Designers increasingly use upfront or escrow payment arrangements to avoid chasing late invoices"
+   ]
+  },
+  {
+   "run": 2,
+   "wallSeconds": 222.2,
+   "providerWaits": 17,
+   "statements": 47,
+   "rejectedByChecker": 4,
+   "rejectedReasons": {
+    "Not found word for word in the transcript": 1,
+    "Found by only 1 of 3 Sorter passes": 3
+   },
+   "recall": 1,
+   "precisionVsKey": 0.936,
+   "labelExact": 0.864,
+   "labelStrength": 0.932,
+   "leadingRecall": 1,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 0.5,
+     "overcount": [
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I3",
+      "I4",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 3,
+   "calls": 29,
+   "tokens": 49505,
+   "agentSeconds": 222.1,
+   "retries": 17,
+   "split": 16,
+   "patterns": [
+    "Designers often mitigate late payments by taking a significant upfront deposit or using escrow services to secure payment before work begins."
+   ]
+  },
+  {
+   "run": 3,
+   "wallSeconds": 214,
+   "providerWaits": 19,
+   "statements": 43,
+   "rejectedByChecker": 7,
+   "rejectedReasons": {
+    "Found by only 1 of 3 Sorter passes": 7
+   },
+   "recall": 0.932,
+   "precisionVsKey": 0.953,
+   "labelExact": 0.902,
+   "labelStrength": 0.951,
+   "leadingRecall": 1,
+   "leadingFalsePositives": 0,
+   "hypotheses": {
+    "H1": {
+     "modelSupport": [
+      "I2",
+      "I3",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": false,
+     "jaccard": 0.33,
+     "overcount": [
+      "I2",
+      "I6"
+     ]
+    },
+    "H2": {
+     "modelSupport": [
+      "I3",
+      "I4",
+      "I6"
+     ],
+     "verdictBeforeReview": "meets bar",
+     "goldVerdict": "meets bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    },
+    "H3": {
+     "modelSupport": [
+      "I6"
+     ],
+     "verdictBeforeReview": "below bar",
+     "goldVerdict": "below bar",
+     "verdictMatches": true,
+     "jaccard": 1,
+     "overcount": []
+    }
+   },
+   "verdictsCorrectBeforeReview": 2,
+   "calls": 29,
+   "tokens": 49494,
+   "agentSeconds": 214,
+   "retries": 19,
+   "split": 10,
+   "patterns": [
+    "Designers often secure upfront payments or use escrow to avoid chasing late invoices"
+   ]
+  }
+ ]
+}
