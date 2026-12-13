@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="720" viewBox="0 0 1720 720" font-family="Inter, Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#47474d"/></marker><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14804a"/></marker></defs>
+<rect width="1720" height="720" fill="#fff"/>
+<text x="40" y="44" font-family="Georgia, serif" font-size="30" fill="#0b0b0c">SignalCheck architecture</text>
+<text x="40" y="70" font-size="15" fill="#8a8a90">One Next.js app · state stays in the browser · models read and sort, code checks and counts, the founder decides</text>
+<rect x="20" y="100" width="1680" height="162" rx="18" fill="#e4f4ea" opacity="0.45"/>
+<rect x="20" y="280" width="1680" height="162" rx="18" fill="#e8eefb" opacity="0.45"/>
+<rect x="20" y="460" width="1680" height="162" rx="18" fill="#f7f7f6" opacity="0.45"/>
+<path d="M288.0,183.0 L299.0,183.0" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M478.0,183.0 L489.0,183.0" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M200,226 L200,319" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M200,408 L200,499" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390,322 L390,229" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580,226 L580,560 L481.0,560" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M478.0,526 L610.0,526 L610.0,365.0 L679.0,365.0" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M770,408 L770,499" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M858.0,545.0 L890.0,545.0 L890.0,367.0 L919.0,367.0" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1020,420 L1020,499" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1118.0,367.0 L1210,367.0 L1210,229" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1298.0,183.0 L1309.0,183.0" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1488.0,183.0 L1499.0,183.0" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1400,502 L1400,229" fill="none" stroke="#47474d" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1590,502 L1590,362" fill="none" stroke="#8a8a90" stroke-width="1.4" stroke-dasharray="6 5"/>
+<path d="M1590,140 L1590,118 L200,118 L200,137" fill="none" stroke="#14804a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#g)"/>
+<rect x="112.0" y="140" width="176" height="86" rx="12" fill="#fff" stroke="#14804a" stroke-width="1.6"/>
+<text x="200" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">1 Commit</text>
+<text x="200" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">hypotheses + kill criteria</text>
+<text x="200" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">locked before analysis</text>
+<rect x="302.0" y="140" width="176" height="86" rx="12" fill="#fff" stroke="#14804a" stroke-width="1.6"/>
+<text x="390" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">2 Interviews</text>
+<text x="390" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">.txt · paste · audio</text>
+<text x="390" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">confirm who said what</text>
+<rect x="492.0" y="140" width="176" height="86" rx="12" fill="#fff" stroke="#14804a" stroke-width="1.6"/>
+<text x="580" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">3 Gut check</text>
+<text x="580" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">confidence per hypothesis</text>
+<text x="580" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">locked before analysis</text>
+<rect x="1122.0" y="140" width="176" height="86" rx="12" fill="#fff" stroke="#14804a" stroke-width="1.6"/>
+<text x="1210" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">5 Review</text>
+<text x="1210" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">accept · reject · relabel</text>
+<text x="1210" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">every card → source line</text>
+<rect x="1312.0" y="140" width="176" height="86" rx="12" fill="#fff" stroke="#14804a" stroke-width="1.6"/>
+<text x="1400" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">6 Gut vs evidence</text>
+<text x="1400" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">+ confidence ledger</text>
+<text x="1400" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">across rounds</text>
+<rect x="1502.0" y="140" width="176" height="86" rx="12" fill="#fff" stroke="#14804a" stroke-width="1.6"/>
+<text x="1590" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">7 Decide</text>
+<text x="1590" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">keep · more · change</text>
+<text x="1590" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">retire · pick patterns</text>
+<rect x="112.0" y="322" width="176" height="86" rx="12" fill="#fff" stroke="#2f5bd3" stroke-width="1.6"/>
+<text x="200" y="344" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Guide agent</text>
+<text x="200" y="363" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">gpt-oss-20b</text>
+<text x="200" y="382" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">questions per hypothesis</text>
+<rect x="302.0" y="322" width="176" height="86" rx="12" fill="#fff" stroke="#2f5bd3" stroke-width="1.6"/>
+<text x="390" y="344" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Speech to text</text>
+<text x="390" y="363" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">whisper-large-v3-turbo</text>
+<text x="390" y="382" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">timed segments</text>
+<rect x="682.0" y="322" width="176" height="86" rx="12" fill="#fff" stroke="#2f5bd3" stroke-width="1.6"/>
+<text x="770" y="344" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">4 Sorter agent</text>
+<text x="770" y="363" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">gpt-oss-20b, or 3 readers:</text>
+<text x="770" y="382" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">+ qwen3.8-27b + gpt-oss-120b</text>
+<rect x="922.0" y="314" width="196" height="106" rx="12" fill="#fff" stroke="#2f5bd3" stroke-width="1.6"/>
+<text x="1020" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Skeptic · Coach · Pattern</text>
+<text x="1020" y="355" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">gpt-oss-120b (Skeptic)</text>
+<text x="1020" y="374" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">gpt-oss-20b (Coach, Pattern)</text>
+<text x="1020" y="393" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">run side by side</text>
+<rect x="112.0" y="502" width="176" height="86" rx="12" fill="#fff" stroke="#8a8a90" stroke-width="1.6"/>
+<text x="200" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Question checker</text>
+<text x="200" y="543" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">removes leading questions</text>
+<text x="200" y="562" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">(guide + your own)</text>
+<rect x="302.0" y="502" width="176" height="86" rx="12" fill="#fff" stroke="#8a8a90" stroke-width="1.6"/>
+<text x="390" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Scrub personal data</text>
+<text x="390" y="543" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">names · emails · links</text>
+<text x="390" y="562" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">phones → placeholders</text>
+<rect x="682.0" y="502" width="176" height="86" rx="12" fill="#fff" stroke="#8a8a90" stroke-width="1.6"/>
+<text x="770" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Quote checker</text>
+<text x="770" y="543" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">verbatim or rejected</text>
+<text x="770" y="562" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">speaker guard · 2-of-3 vote</text>
+<rect x="932.0" y="502" width="176" height="86" rx="12" fill="#fff" stroke="#8a8a90" stroke-width="1.6"/>
+<text x="1020" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Pattern grounding</text>
+<text x="1020" y="543" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">real cards from 2+</text>
+<text x="1020" y="562" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">interviews, else dropped</text>
+<rect x="1312.0" y="502" width="176" height="86" rx="12" fill="#fff" stroke="#8a8a90" stroke-width="1.6"/>
+<text x="1400" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Counting + confidence</text>
+<text x="1400" y="543" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">(s+1)/(s+c+2)</text>
+<text x="1400" y="562" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">patterns skip own round</text>
+<rect x="1502.0" y="502" width="176" height="86" rx="12" fill="#fff" stroke="#8a8a90" stroke-width="1.6"/>
+<text x="1590" y="524" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0c">Busy provider</text>
+<text x="1590" y="543" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">wait → 2nd model →</text>
+<text x="1590" y="562" text-anchor="middle" font-size="12" font-weight="400" fill="#47474d">saved run + notice</text>
+<text x="40" y="124" font-size="13" font-weight="600" fill="#14804a" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Founder · human checkpoints</text>
+<text x="40" y="304" font-size="13" font-weight="600" fill="#2f5bd3" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Agents · free open-weight models on Groq</text>
+<text x="40" y="484" font-size="13" font-weight="600" fill="#8a8a90" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Plain code · checks, counts, fallbacks</text>
+<text x="895.0" y="123" text-anchor="middle" font-size="13" fill="#14804a" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">next round: kept hypotheses keep their bar · chosen patterns become new hypotheses</text>
+<text x="770" y="308" text-anchor="middle" font-size="12" fill="#47474d" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">/api/analyze · streams real progress</text>
+<text x="1410" y="362" font-size="12" fill="#47474d" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">counts only</text><text x="1410" y="378" font-size="12" fill="#47474d" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">reviewed cards</text>
+<text x="1590" y="352" text-anchor="middle" font-size="12" fill="#8a8a90" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">guards every model call</text>
+<text x="40" y="694" font-size="13" fill="#8a8a90">Measured per live run of 8 interviews (1 reader): 13 model calls, ~22,500 tokens, 68–98 s on Groq&#8217;s free tier. Nothing is stored on the server.</text>
+</svg>
