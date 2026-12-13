@@ -830,13 +830,13 @@ function GutStep(props: {
 
 /* ---------------- 4. Analyse ---------------- */
 
-const PIPE: { stage: Stage; t: string; what: string; who: string }[] = [
-  { stage: "scrub", t: "Scrub personal data", what: "Names, emails, links and phone numbers → placeholders", who: "code" },
-  { stage: "sorter", t: "Sorter agent", what: "Extracts and labels statements in every interview", who: "fast" },
-  { stage: "verify", t: "Quote checker", what: "Drops any quote not found word for word, or from the wrong speaker", who: "code" },
-  { stage: "skeptic", t: "Skeptic agent", what: "Builds the strongest case against each hypothesis", who: "smart" },
-  { stage: "coach", t: "Coach agent", what: "Rewrites leading questions you asked", who: "fast" },
-  { stage: "patterns", t: "Pattern agent", what: "Finds shared behaviour no hypothesis covers (untested leads)", who: "fast" },
+const PIPE: { stage: Stage; t: string; what: string; who: string; out: string }[] = [
+  { stage: "scrub", t: "Scrub", what: "Names, emails, links and phone numbers → placeholders", who: "code", out: "clean text" },
+  { stage: "sorter", t: "Sorter", what: "Extracts and labels statements in every interview", who: "fast", out: "statements" },
+  { stage: "verify", t: "Quote check", what: "Drops any quote not found word for word, or from the wrong speaker", who: "code", out: "verified" },
+  { stage: "skeptic", t: "Skeptic", what: "Builds the strongest case against each hypothesis", who: "smart", out: "" },
+  { stage: "coach", t: "Coach", what: "Rewrites leading questions you asked", who: "fast", out: "" },
+  { stage: "patterns", t: "Patterns", what: "Finds shared behaviour no hypothesis covers (untested leads)", who: "fast", out: "" },
 ];
 
 type Prog = Partial<Record<Stage, { done: number; total: number; note?: string }>>;
@@ -992,26 +992,36 @@ function AnalyseStep(props: {
 
       {(busy || run) && (
         <div className="pipeline">
-          {PIPE.map((p) => {
-            const pr = prog[p.stage];
-            const state = run || (pr && pr.done >= pr.total) ? "done" : pr ? "running" : "";
-            return (
-              <div className={`pipe-step ${state}`} key={p.t}>
-                <span className="state">{state === "done" ? "✓" : ""}</span>
-                <div>
-                  <b>{p.t}</b>
-                  <div className="what">{p.what}</div>
-                  {!run && pr && (
-                    <div className="prog">
-                      <div className="bar"><span style={{ width: `${pr.total ? (pr.done / pr.total) * 100 : 0}%` }} /></div>
-                      <span className="note">{pr.done} of {pr.total}{pr.note ? ` · ${pr.note}` : ""}</span>
+          <div className="pflow">
+            {(() => {
+              const node = (p: (typeof PIPE)[number]) => {
+                const pr = prog[p.stage];
+                const state = run || (pr && pr.done >= pr.total) ? "done" : pr ? "running" : "";
+                const model = p.who === "code" ? "code" : p.stage === "sorter" && (run ? run.passes : passes) === 3 ? "3 models" : modelFor(p.who).replace(/^.*\//, "");
+                return (
+                  <div className={`pnode ${state}`} key={p.stage} title={`${p.what} · ${model}`}>
+                    <div className="pnode-head">
+                      <span className="state">{state === "done" ? "✓" : ""}</span>
+                      <b>{p.t}</b>
                     </div>
-                  )}
-                </div>
-                <span className={`pill ${p.who === "code" ? "weak" : "signal"}`}>{p.stage === "sorter" && (run ? run.passes : passes) === 3 ? "3 models" : modelFor(p.who)}</span>
-              </div>
-            );
-          })}
+                    {!run && pr && pr.total > 1 && (
+                      <div className="pbar"><span style={{ width: `${(pr.done / pr.total) * 100}%` }} /><em>{pr.done}/{pr.total}</em></div>
+                    )}
+                  </div>
+                );
+              };
+              const arrow = (label: string, k: string) => (
+                <div className="parrow" key={k}><span>{label}</span><i /></div>
+              );
+              const line = PIPE.slice(0, 3);
+              return (
+                <>
+                  {line.map((p) => [node(p), arrow(p.out, `a-${p.stage}`)])}
+                  <div className="pfan">{PIPE.slice(3).map(node)}</div>
+                </>
+              );
+            })()}
+          </div>
           {busy && (
             <p className="note" style={{ marginTop: 8 }}>
               {(elapsed / 1000).toFixed(0)} s elapsed{waitNote ? ` · ${waitNote}` : ""}
