@@ -160,43 +160,48 @@ export function Workspace() {
 
   return (
     <div className="app-shell">
-      <aside className="app-side">
-        <Link href="/" className="brand">
-          <BrandMark />
-          SignalCheck
-        </Link>
-        {isDemo && (
-          <div className="side-startup">
-            <div className="note" style={{ marginBottom: 2 }}>Demo startup</div>
-            <b>{DEMO_STARTUP.name}</b> · {DEMO_STARTUP.pitch}
+      <header className="app-top">
+        <div className="top-row">
+          <div className="top-meta">
+            {isDemo && (
+              <span className="top-startup">
+                Demo · <b>{DEMO_STARTUP.name}</b>
+              </span>
+            )}
+            {(round > 1 || history.length > 0) && <span className="round-badge">Round {round}</span>}
           </div>
-        )}
-        {(round > 1 || history.length > 0) && <div className="round-badge">Round {round}</div>}
-        <ol className="steps">
-          {STEPS.map((s, i) => (
-            <li key={s.t} className={`${i === step ? "active" : ""} ${i < reached || (i <= reached && i !== step) ? "done" : ""}`}>
-              <button onClick={() => go(i)} disabled={i > reached}>
-                <span className="n">0{i + 1}</span>
-                <span>
-                  {s.t}
-                  {s.human && <span className="human">You decide</span>}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="side-foot">
-          {status ? (
-            <span className={`mode ${status.live ? "live" : "offline"}`}>
-              <span className="dot" />
-              {status.live ? `Live · ${status.provider}` : "No API key · sample mode"}
-            </span>
-          ) : (
-            <span className="mode offline"><span className="dot" />Checking…</span>
-          )}
-          <span>Free open-weight models. Nothing is stored on the server.</span>
+          <Link href="/" className="brand top-brand">
+            <BrandMark />
+            SignalCheck
+          </Link>
+          <div className="top-status">
+            {status ? (
+              <span className={`mode ${status.live ? "live" : "offline"}`} title="Free open-weight models. Nothing is stored on the server.">
+                <span className="dot" />
+                {status.live ? `Live · ${status.provider}` : "No API key · sample mode"}
+              </span>
+            ) : (
+              <span className="mode offline"><span className="dot" />Checking…</span>
+            )}
+          </div>
         </div>
-      </aside>
+        <nav className="stepflow" aria-label="Steps">
+          <ol>
+            {STEPS.map((s, i) => {
+              const state = i === step ? "active" : i < reached || (i <= reached && i !== step) ? "done" : "todo";
+              return (
+                <li key={s.t} className={`fstep ${state} ${s.human ? "human-node" : ""}`}>
+                  <button onClick={() => go(i)} disabled={i > reached} aria-current={i === step ? "step" : undefined}>
+                    <span className="n">{state === "done" ? "✓" : i + 1}</span>
+                    <span className="t">{s.t}</span>
+                    {s.human && <span className="human">You decide</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </header>
 
       <main className="app-main">
         <div key={step} className="step-in">
