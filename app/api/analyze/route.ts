@@ -14,7 +14,7 @@ const body = z.object({
   hypotheses: z
     .array(
       z.object({
-        id: z.string().regex(/^H\d$/),
+        id: z.string().regex(/^H\d+$/),
         text: z.string().min(5).max(400),
         killMin: z.number().int().min(1).max(20),
         killText: z.string().max(500),
