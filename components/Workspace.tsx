@@ -1335,7 +1335,7 @@ const CHOICES: { v: DecisionChoice; t: string }[] = [
   { v: "change", t: "Change direction" },
 ];
 
-function Collapsible({ title, sub, defaultOpen = true, children }: { title: string; sub?: React.ReactNode; defaultOpen?: boolean; children: React.ReactNode }) {
+function Collapsible({ title, sub, defaultOpen = false, children }: { title: string; sub?: React.ReactNode; defaultOpen?: boolean; children: React.ReactNode }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div className={`panel coll ${open ? "open" : ""}`}>
