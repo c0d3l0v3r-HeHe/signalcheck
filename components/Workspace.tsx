@@ -1335,6 +1335,26 @@ const CHOICES: { v: DecisionChoice; t: string }[] = [
   { v: "change", t: "Change direction" },
 ];
 
+function Collapsible({ title, sub, defaultOpen = true, children }: { title: string; sub?: React.ReactNode; defaultOpen?: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className={`panel coll ${open ? "open" : ""}`}>
+      <button className="coll-head" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <h3>{title}</h3>
+        <svg className="coll-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <div className="coll-body">
+          {sub}
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function DecideStep(props: {
   hypotheses: Hypothesis[];
   run: RunResult;
@@ -1355,6 +1375,7 @@ function DecideStep(props: {
   const { hypotheses, run, reviews, gut, decisions, setDecisions, ledger, round, retired, setRetired, tested, setTested, timings } = props;
   const n = run.transcripts.length;
   const [confirmRetire, setConfirmRetire] = useState<string | null>(null);
+  const [openQ, setOpenQ] = useState<string | null>(null);
   const all = hypotheses.every((h) => decisions[h.id]?.choice && decisions[h.id]?.reason.trim().length > 3);
   const tokens = run.log.reduce((a, c) => a + c.promptTokens + c.completionTokens, 0);
   const report = useMemo(
@@ -1388,7 +1409,18 @@ function DecideStep(props: {
           <div className="panel" key={h.id}>
             <div className="spread">
               <div><span className="h-tag">{h.id}</span> <b style={{ marginLeft: 8 }}>{h.text}</b></div>
-              <span className={`pill ${s.meetsBar ? "strong" : "contra"}`}>{s.strongSupport.length} of {n} · bar {h.killMin}</span>
+              <div className="row" style={{ gap: 8 }}>
+                <span className={`pill ${s.meetsBar ? "strong" : "contra"}`}>{s.strongSupport.length} of {n} · bar {h.killMin}</span>
+                {!retired.includes(h.id) && confirmRetire !== h.id && (
+                  <button className="retire-btn" onClick={() => setConfirmRetire(h.id)}>
+                    <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+                      <path d="M2.5 4h9M5.5 4V2.8c0-.44.36-.8.8-.8h1.4c.44 0 .8.36.8.8V4m-6 0 .5 7.6c.03.5.45.9.95.9h4.2c.5 0 .92-.4.95-.9L11.5 4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M5.8 6.5v3.6M8.2 6.5v3.6" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+                    </svg>
+                    Retire this hypothesis
+                  </button>
+                )}
+              </div>
             </div>
             <div className="decide-opts">
               {CHOICES.map((c) => (
@@ -1405,38 +1437,44 @@ function DecideStep(props: {
                 onChange={(e) => setDecisions({ ...decisions, [h.id]: { ...d, reason: e.target.value } })}
               />
             </div>
-            <div className="row" style={{ marginTop: 10, gap: 10 }}>
-              {retired.includes(h.id) ? (
-                <>
-                  <span className="pill contra">Retired: not tested in the next round</span>
-                  <button className="src-btn" onClick={() => setRetired(retired.filter((x) => x !== h.id))}>undo</button>
-                </>
-              ) : confirmRetire === h.id ? (
-                <>
-                  <span className="note">Retire {h.id}? It stops being tested; its record stays in the log.</span>
-                  <button className="btn small" onClick={() => { setRetired([...retired, h.id]); setConfirmRetire(null); }}>Yes, retire it</button>
-                  <button className="btn ghost small" onClick={() => setConfirmRetire(null)}>Cancel</button>
-                </>
-              ) : (
-                <button className="src-btn" onClick={() => setConfirmRetire(h.id)}>Retire this hypothesis…</button>
-              )}
-            </div>
+            {(retired.includes(h.id) || confirmRetire === h.id) && (
+              <div className="row" style={{ marginTop: 10, gap: 10 }}>
+                {retired.includes(h.id) ? (
+                  <>
+                    <span className="pill contra">Retired: not tested in the next round</span>
+                    <button className="src-btn" onClick={() => setRetired(retired.filter((x) => x !== h.id))}>undo</button>
+                  </>
+                ) : (
+                  <>
+                    <span className="note">Retire {h.id}? It stops being tested; its record stays in the log.</span>
+                    <button className="retire-btn solid" onClick={() => { setRetired([...retired, h.id]); setConfirmRetire(null); }}>Yes, retire it</button>
+                    <button className="btn ghost small" onClick={() => setConfirmRetire(null)}>Cancel</button>
+                  </>
+                )}
+              </div>
+            )}
             {sk && sk.nextQuestions.length > 0 && (
-              <div style={{ marginTop: 16 }}>
-                <span className="eyebrow">Ask next, to test it properly</span>
-                <ul className="list">{sk.nextQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
+              <div className={`qdrop ${openQ === h.id ? "open" : ""}`} style={{ marginTop: 16 }}>
+                <button className="qdrop-btn" onClick={() => setOpenQ(openQ === h.id ? null : h.id)} aria-expanded={openQ === h.id}>
+                  <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  Questions to ask next round
+                </button>
+                {openQ === h.id && <ul className="list">{sk.nextQuestions.map((q) => <li key={q}>{q}</li>)}</ul>}
               </div>
             )}
           </div>
         );
       })}
 
-      <div className="panel">
-        <h3>Patterns to test next round</h3>
-        <p className="note" style={{ marginTop: 6 }}>
-          Found by the Pattern agent in interviews you already did, so they are untested: those interviews cannot confirm them. Pick the
-          ones worth testing; they become hypotheses in round {round + 1} and only new interviews count.
-        </p>
+      <Collapsible
+        title="Patterns to test next round"
+        sub={
+          <p className="note" style={{ marginTop: 6 }}>
+            Found by the Pattern agent in interviews you already did, so they are untested: those interviews cannot confirm them. Pick the
+            ones worth testing; they become hypotheses in round {round + 1} and only new interviews count.
+          </p>
+        }
+      >
         {untested.length === 0 && <p className="note" style={{ marginTop: 10 }}>No untested patterns.</p>}
         {untested.map((r) => {
           const p: Pattern | undefined = [...props.history.flatMap((x) => x.run.patterns), ...run.patterns].find((x) => x.id === r.key);
@@ -1463,14 +1501,15 @@ function DecideStep(props: {
             </div>
           );
         })}
-      </div>
+      </Collapsible>
 
       <Ledger rows={ledger} round={round} />
 
       {run.coach.length > 0 && (
-        <div className="panel">
-          <h3>Interview coaching</h3>
-          <p className="note" style={{ marginTop: 6 }}>Questions you asked that invite polite answers, and how to ask them next time.</p>
+        <Collapsible
+          title="Interview coaching"
+          sub={<p className="note" style={{ marginTop: 6 }}>Questions you asked that invite polite answers, and how to ask them next time.</p>}
+        >
           <div style={{ marginTop: 10 }}>
             {run.coach.map((t, i) => (
               <div className="coach" key={i}>
@@ -1481,7 +1520,7 @@ function DecideStep(props: {
               </div>
             ))}
           </div>
-        </div>
+        </Collapsible>
       )}
 
       <div className="panel">
@@ -1534,13 +1573,16 @@ function DecideStep(props: {
 function Ledger({ rows, round }: { rows: LedgerRow[]; round: number }) {
   if (!rows.length) return null;
   return (
-    <div className="panel">
-      <h3>Confidence across rounds</h3>
-      <p className="note" style={{ marginTop: 6 }}>
-        Counted by code, not by a model: (support + 1) / (support + contra + 2), where support and contra are interviews with strong
-        evidence for or against, after your review. Everything starts at 50% and moves with each round. Patterns never count the
-        interviews they were found in.
-      </p>
+    <Collapsible
+      title="Confidence across rounds"
+      sub={
+        <p className="note" style={{ marginTop: 6 }}>
+          Counted by code, not by a model: (support + 1) / (support + contra + 2), where support and contra are interviews with strong
+          evidence for or against, after your review. Everything starts at 50% and moves with each round. Patterns never count the
+          interviews they were found in.
+        </p>
+      }
+    >
       <table className="log-table ledger">
         <thead>
           <tr><th></th><th>Statement</th><th>Status</th>{Array.from({ length: round }, (_, i) => <th key={i}>Round {i + 1}</th>)}<th>Confidence</th></tr>
@@ -1574,7 +1616,7 @@ function Ledger({ rows, round }: { rows: LedgerRow[]; round: number }) {
           })}
         </tbody>
       </table>
-    </div>
+    </Collapsible>
   );
 }
 
