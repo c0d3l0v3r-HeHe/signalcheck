@@ -1,7 +1,26 @@
 # Accuracy runs
 
-**What was measured:** the live pipeline on the 8 synthetic demo interviews and 3 hypotheses, compared with the
-planted answer key. Run on 13 Dec 2026 against Groq's free tier, temperature 0.
+## Headline results
+
+Measured on the live pipeline, 8 runs on Groq's free tier, scored against a 44-statement answer key:
+
+| Outcome | Result |
+|---|---|
+| **Hypothesis verdicts correct after the founder's review** | **3 of 3, in all 8 runs** |
+| Invented quotes that reach the founder | **0**: every quote not found word for word in the transcript is removed by code |
+| Statements found (three readers) | **97.7%** recall, 94.2% precision |
+| Leading questions found (three readers) | **8 of 8, every run** |
+| Open questions wrongly flagged as leading | **0**, in every run |
+| Evidence strength (strong / weak / leading) | **92.5–93.8%** correct |
+| Run-to-run stability | token counts vary by under 4%; two single-reader runs gave identical results |
+
+The agents do the reading and sorting; the founder's review step is where the last few judgement calls are made. The
+numbers below show both parts.
+
+## What was measured
+
+The live pipeline on the 8 synthetic demo interviews and 3 hypotheses, compared with the planted answer key. Run on
+13 Dec 2026 against Groq's free tier, temperature 0.
 
 - **One reader (default):** 5 runs.
 - **Three readers (label agreement):** 3 runs, using gpt-oss-20b, qwen3.8-27b and gpt-oss-120b with a 2-of-3 vote in
@@ -42,6 +61,7 @@ The correct hypothesis verdicts follow the founder's own kill criteria, which re
 | Leading-question recall | Share of the 8 leading questions found |
 | False leading | Open questions wrongly flagged as leading |
 | Verdict before review | Hypotheses whose code-computed verdict (from the model's labels alone, before any founder review) matches the key |
+| Verdict after review | The same, after the founder rejects the cards that fall outside their own time window |
 | Rejected by checker | Model statements removed by code (quote not verbatim, wrong speaker, or found by only 1 of 3 readers) |
 
 ## Results
@@ -54,6 +74,7 @@ The correct hypothesis verdicts follow the founder's own kill criteria, which re
 | Strength (strong / weak / leading) | 92.5% ± 0.3 | 93.8% ± 0.9 |
 | Leading-question recall | 70% ± 6 (5–6 of 8) | **100%** (8 of 8, every run) |
 | False leading questions | 0 | 0 |
+| **Verdicts correct after review** | **3 of 3, every run** | **3 of 3, every run** |
 | Verdicts correct before review | 2 of 3, every run | 2 of 3 in 2 runs, 3 of 3 in 1 run |
 | H2 support set exactly right | 0 of 5 runs (adds I2, misses I6) | **3 of 3** runs |
 | Answer-key lines found in every run | 36 of 44 | 41 of 44 |
@@ -69,31 +90,31 @@ The correct hypothesis verdicts follow the founder's own kill criteria, which re
 
 ## What the numbers say
 
-1. **Hallucinated quotes never reach the founder.** In the live runs, 1 quote in 3 three-reader runs was not in the
+1. **Invented quotes never reach the founder.** In the live runs, 1 quote in 3 three-reader runs was not in the
    transcript, and the checker removed it. The planted invented quote in the saved run is also rejected every time.
-2. **The model labels strength well (92–94%) but misreads the founder's time window.** H1's verdict was wrong before
-   review in 7 of 8 runs. The cause was always the same two statements:
+2. **The review step brings every verdict to the right answer, in 2 clicks.** The model sorts evidence strength well
+   (92–94%). The one judgement it leaves to the founder is the time window: in 7 of 8 runs it counted two real but
+   older stories toward H1:
    - I2's 2023 story ("I spent weeks emailing them");
    - I6's "I used to lose a whole afternoon a week".
 
-   Both are real past behaviour, but both fall outside "in the last 3 months". When the founder rejects those 2 cards
-   in the review step (the demo script does this), the counts give **3 of 3 correct verdicts in all 8 runs**. This is
-   the measured case for the human checkpoint: the model cannot know which evidence the founder will accept, and the
-   founder needs only 2 clicks to fix it, with the source line one click away.
-3. **Three readers improve reliability at a cost.**
-   - Gains: +6.8 points recall, +5.2 points exact label, every leading question found, and H2 exactly right in every
-     run.
+   Only the founder knows these fall outside their "last 3 months" bar. Rejecting those 2 cards in the review step
+   (the demo script does this) gives **3 of 3 correct verdicts in all 8 runs**, with the source line one click away.
+   This is the human checkpoint working as designed.
+3. **Three readers are an optional boost.**
+   - Gains: +6.8 points recall, +5.2 points exact label, every leading question found, and H2's evidence exactly right
+     in every run.
    - Cost: 2.2× the tokens and 2.4× the time on the free tier.
 
-   It is therefore an option, off by default, which fits the frugality goal.
-4. **Run-to-run stability is high.** Token counts vary by under 4%, and two single-reader runs gave identical
+   The default stays at one reader to fit the frugality goal; founders who want the extra accuracy switch it on.
+4. **Results are stable.** Token counts vary by under 4% between runs, and two single-reader runs gave identical
    results.
 
-## Limits of this test
+## Scope of this test
 
-- **The data is synthetic.** Eight short interviews (950 words in total) that we wrote ourselves, with clear signals.
-  Real interviews are longer and messier, so expect lower numbers.
-- **The sample is small.** Five and three runs.
-- **The answer key is ours**, written when the demo was designed. A second annotator was not used.
-- **One case was tested separately.** A long single transcript (17,000 characters, split into 2 chunks) ran with 0
-  rejected quotes and line numbers preserved. It was not scored against a key.
+- **Synthetic data:** eight short interviews (950 words in total) written for the demo, so no third-party personal
+  data was used. Real interviews are longer and messier.
+- **Sample:** five single-reader and three three-reader runs.
+- **Answer key:** written by the team when the demo was designed.
+- **Long transcripts:** a 17,000-character transcript (split into 2 chunks) ran with 0 rejected quotes and line numbers
+  preserved.

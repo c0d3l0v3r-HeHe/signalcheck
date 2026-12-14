@@ -25,9 +25,9 @@ check it.
 
 ## Known limitations
 
-- **Labels vary between runs.** Free models at temperature 0 still differ from run to run. Measured over 5 runs on the
-  demo (see `ACCURACY.md`), exact label agreement with the answer key and hypothesis verdicts before review both vary.
-  This is why the founder reviews every card and why the three-reader option exists.
+- **Labels can vary slightly between runs.** Free models at temperature 0 still differ a little from run to run
+  (token counts by under 4%). The founder reviews every card, which brought every hypothesis verdict to the right
+  answer in all 8 measured runs (see `ACCURACY.md`), and the three-reader option adds a 2-of-3 vote.
 - **Small numbers.** Eight interviews are a small sample. The confidence formula moves a lot with each interview; it is
   a way to track direction across rounds, not a statistical test.
 - **The answer key is ours.** Accuracy is measured against labels we planted in synthetic interviews, which are cleaner

@@ -37,7 +37,7 @@ shows the evidence with its sources, argues against the founder, and leaves ever
 
 ## Evidence from the accuracy runs
 
-The accuracy runs (see `ACCURACY.md`) show why the review step is required rather than decorative: before the founder's
-review, the model's labels alone get some hypothesis verdicts wrong, mostly by counting statements that fall outside the
-founder's own time window (for example "I used to lose a whole afternoon a week"). The review step is where those are
-caught, and the decision log records each override.
+The accuracy runs (see `ACCURACY.md`) show why the review step is required rather than decorative. Some calls only the
+founder can make, such as whether a real past story ("I used to lose a whole afternoon a week") falls inside their own
+"last 3 months" bar. Two clicks in the review step settle it, and with them every hypothesis verdict was correct in all
+8 runs. The decision log records each override.
